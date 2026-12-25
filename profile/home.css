@@ -59,6 +59,9 @@ h1{font-size:5.4vw;font-size:12.2cqi;line-height:1.05;letter-spacing:-.038em;wor
 .summary{max-width:643px;margin:23px 0 29px;align-self:center;font-size:clamp(17px,1.35vw,18.5px);letter-spacing:-.013em;line-height:1.63;text-wrap:pretty}
 .summary p+p{margin-top:14px}
 .summary a{font-weight:520}
+.summary a.faculty,.education-row a.faculty{font-weight:610}
+.faculty,.recognition{white-space:nowrap}
+.faculty:hover,.review a:hover{text-decoration:underline;text-underline-offset:3px}
 .summary strong{white-space:nowrap}
 @media(min-width:1101px){.advisor{white-space:nowrap}}
 .summary a:hover,.emails a:hover,.timeline a:hover,.paper h3 a:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
@@ -169,6 +172,11 @@ html:has(dialog[open]){overflow:hidden}
 .review{font-size:14.5px;list-style:none;margin-top:14px}
 .review li{display:grid;grid-template-columns:75px 1fr;gap:14px;line-height:1.45;padding:6px 0}
 .review strong{font-weight:590;color:var(--blue)}
+.review+h3{margin-top:26px}
+.recognition{display:block;width:fit-content;margin-top:3px;font-size:14px;font-weight:560}
+.review a .ico{height:.95em;width:.95em;vertical-align:-.07em}
+.committee a{color:var(--text)}
+.committee a:hover,.committee .ico{color:var(--blue)}
 footer{border-top:1px solid var(--rule)}
 .base{min-height:94px;color:var(--muted);font-size:14px}
 .base .quiet{font-size:14px}
