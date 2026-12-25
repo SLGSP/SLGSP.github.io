@@ -58,11 +58,57 @@
       copyTimer=setTimeout(()=>{$('#copy-status').textContent='';button.querySelector('use').setAttribute('href','#i-copy')},2300);
     };
   });
-  const news=$('#news-toggle');
+  const news=$('#news-toggle'), timeline=$('#timeline');
+  const rail=$('.news-rail'), thumb=rail.querySelector('span');
+  let syncRail;
+  // Use a visible thumb even on devices that hide native scrollbars.
+  if(window.ResizeObserver && window.PointerEvent) {
+    timeline.classList.add('has-rail');
+    let travel=0, range=0, grab=0;
+    function moveThumb(){
+      const part=range ? Math.max(0,Math.min(1,timeline.scrollTop/range)) : 0;
+      thumb.style.transform='translateY('+(travel*part)+'px)';
+    }
+    function measure(){
+      const height=timeline.clientHeight;
+      range=timeline.scrollHeight-height;
+      rail.hidden=range<1;
+      const size=Math.max(32,height*height/timeline.scrollHeight);
+      travel=height-size;
+      thumb.style.height=size+'px';
+      moveThumb();
+    }
+    const resize=new ResizeObserver(measure);
+    syncRail=measure;
+    resize.observe(timeline);
+    $$('.year-group').forEach(group=>resize.observe(group));
+    timeline.addEventListener('scroll',moveThumb,{passive:true});
+    function drag(event) {
+      if (!rail.hasPointerCapture(event.pointerId) || travel<=0) return;
+      const y=event.clientY-rail.getBoundingClientRect().top-grab;
+      timeline.scrollTop=range*y/travel;
+    }
+    rail.onpointerdown=event=>{
+      if(event.button!==0 || !event.isPrimary) return;
+      const rect=thumb.getBoundingClientRect();
+      grab=event.clientY>=rect.top && event.clientY<=rect.bottom ? event.clientY-rect.top : rect.height/2;
+      rail.setPointerCapture(event.pointerId);
+      drag(event);
+    };
+    rail.onpointermove=drag;
+    rail.addEventListener('wheel',event=>{
+      if(event.ctrlKey || !event.deltaY) return;
+      event.preventDefault();
+      timeline.scrollTop+=event.deltaY*[1,20,timeline.clientHeight][event.deltaMode];
+    },{passive:false});
+    measure();
+  }
   news.onclick=()=>{
-    const show=$('#timeline').classList.toggle('more');
+    const show=timeline.classList.toggle('more');
+    timeline.scrollTop=0;
+    syncRail?.();
     news.setAttribute('aria-expanded',String(show));
-    news.querySelector('span').textContent=show?'Show less':'View all news';
+    news.querySelector('span').textContent=show?'Collapse':'Expand all';
     highlight();
   };
   const buttons=$$('.filters button'), papers=$$('.paper');
