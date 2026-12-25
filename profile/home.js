@@ -120,7 +120,10 @@
       p.classList.toggle('first',!p.hidden && n===0);
       if(!p.hidden) n++;
     });
-    $('#number').textContent=n+' publications shown';
+    const status=$('#number');
+    const empty=kind==='preprint' && n===0;
+    status.classList.toggle('sr-only',!empty);
+    status.textContent=empty ? 'No preprints yet.' : n+(n===1?' publication shown':' publications shown');
     highlight();
   }
   buttons.forEach(btn=>btn.onclick=()=>filter(btn.dataset.kind));
