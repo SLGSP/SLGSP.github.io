@@ -44,7 +44,7 @@ nav a[aria-current]:after{transform:scaleX(1)}
 #theme{margin-right:-9px}
 :root:not([data-theme=dark]) #theme svg+svg,[data-theme=dark] #theme svg:first-child,#hamburger[aria-expanded=false] svg+svg,#hamburger[aria-expanded=true] svg:first-child{display:none}
 /* Biography */
-#about{position:relative;isolation:isolate;background:radial-gradient(ellipse 42% 70% at 79% 49%,var(--hero),transparent)}
+#about{position:relative;z-index:1;background:radial-gradient(ellipse 42% 70% at 79% 49%,var(--hero),transparent)}
 .landscape{position:absolute;inset:0 0 0 max(49%,calc(50% + 20px));z-index:-1;pointer-events:none;overflow:hidden;color:var(--art);opacity:.51;mask-image:linear-gradient(to right,transparent min(12%,86px),#000 39%)}
 .landscape svg{position:absolute;top:0;left:-11%;width:max(790px,115%);height:100%}
 .intro{position:relative;display:grid;grid-template-columns:minmax(0,1.95fr) minmax(0,1fr);column-gap:clamp(40px,6.1vw,102px);padding:76px 0 78px}
